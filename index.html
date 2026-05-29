@@ -5,176 +5,131 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Personal homepage of Shan Luan, a graduate student at Fudan University working on autonomous driving, VLA systems, and generative motion planning."
+      content="Personal homepage of Shan Luan, a graduate student at Fudan University working on autonomous driving, VLA systems, and generative trajectory planning."
     />
-    <title>Shan Luan · Personal Homepage</title>
+    <title>Shan Luan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
+
   <body>
-    <div class="shell">
-      <aside class="sidebar" aria-label="Profile">
-        <div class="portrait" role="img" aria-label="Emoji avatar">🤖</div>
+    <main class="page">
+      <section class="profile">
+        <div class="profile-text">
+          <h1 class="name">
+            <span>Shan Luan</span>
+            <span class="divider">|</span>
+            <span>栾山</span>
+          </h1>
 
-        <div class="identity">
-          <h1>Shan Luan</h1>
-          <p class="role">Graduate Student</p>
-          <p class="affiliation">
-            School of Computer Science<br />
-            Fudan University
-          </p>
-          <p class="advisor">Advisor: Prof. Siyu Zhu</p>
+          <div class="email-list">
+            <a href="mailto:1423099710@qq.com">1423099710@qq.com</a>
+          </div>
+
+          <div class="profile-links" aria-label="Profile links">
+            <a href="https://github.com/Luan-Shan" target="_blank" rel="noreferrer">Github</a>
+          </div>
         </div>
 
-        <nav class="jump" aria-label="Page sections">
-          <a href="#about"><span></span>About</a>
-          <a href="#publications"><span></span>Publications</a>
-          <a href="#research"><span></span>Research</a>
-          <a href="#education"><span></span>Education</a>
-        </nav>
-
-        <div class="sidebar-spacer"></div>
-
-        <div class="contact">
-          <a href="mailto:1423099710@qq.com">Email</a>
-          <a href="https://github.com/Luan-Shan" target="_blank" rel="noreferrer">GitHub</a>
+        <div class="profile-photo" aria-label="Emoji profile image" role="img">
+          <span>🤖</span>
         </div>
-      </aside>
+      </section>
 
-      <main class="content">
-        <section id="about" class="section">
-          <div class="section-title">
-            <h2>About</h2>
-            <span></span>
+      <section class="section">
+        <h2 class="section-title">Biography</h2>
+        <p>
+          <strong>
+            I am a graduate student at the School of Computer Science, Fudan University, advised by
+            Prof. Siyu Zhu. My research focuses on autonomous driving, vision-language-action
+            systems, and generative motion planning.
+          </strong>
+        </p>
+        <p>
+          Before joining Fudan University, I studied Software Engineering at the College of Software,
+          Jilin University.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Research Interest</h2>
+        <ul>
+          <li><strong>Autonomous Driving</strong></li>
+          <li><strong>Vision-Language-Action Models</strong></li>
+          <li><strong>Generative Motion Planning</strong></li>
+          <li><strong>Diffusion Models and Flow Matching</strong></li>
+          <li><strong>Reinforcement Learning</strong></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Projects &amp; Publications</h2>
+
+        <article class="project-item">
+          <div class="project-image wam-diff" aria-hidden="true">
+            <div class="tag">Autonomous Driving</div>
+            <div class="visual-mark">WAM<br />Diff</div>
+            <div class="visual-road"></div>
           </div>
 
-          <p class="lead">
-            I am a graduate student at Fudan University, working on autonomous driving,
-            vision-language-action models, and generative trajectory planning.
-          </p>
-
-          <div class="prose">
+          <div class="project-info">
+            <h3>
+              WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement
+              Learning for Autonomous Driving
+            </h3>
             <p>
-              My research interests center on learning-based autonomous driving systems,
-              especially methods that connect multimodal scene understanding with robust and
-              expressive motion planning.
+              <strong>Authors:</strong> Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang,
+              Zhihao Zhu, <b>Shan Luan</b>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu
             </p>
             <p>
-              Before joining Fudan University, I studied Software Engineering at the College of
-              Software, Jilin University.
+              <strong>Year:</strong> <span class="highlight">2025</span>
+              <span class="status">arXiv</span>
             </p>
-          </div>
-
-          <div class="tags" aria-label="Research keywords">
-            <span>Autonomous Driving</span>
-            <span>Vision-Language-Action</span>
-            <span>Diffusion Models</span>
-            <span>Flow Matching</span>
-            <span>Reinforcement Learning</span>
-          </div>
-        </section>
-
-        <section id="publications" class="section">
-          <div class="section-title">
-            <h2>Publications</h2>
-            <span></span>
-          </div>
-
-          <div class="year-group">
-            <div class="year-label">2025</div>
-
-            <article class="publication selected">
-              <h3>
-                WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement
-                Learning for Autonomous Driving
-              </h3>
-              <p class="authors">
-                Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu,
-                <strong>Shan Luan</strong>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, and Siyu Zhu.
-              </p>
-              <p class="meta">
-                <em>arXiv preprint</em>
-                <a href="https://arxiv.org/abs/2512.11872" target="_blank" rel="noreferrer">arXiv</a>
-              </p>
-            </article>
-
-            <article class="publication selected">
-              <h3>
-                WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for
-                Autonomous Driving
-              </h3>
-              <p class="authors">
-                Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang,
-                <strong>Shan Luan</strong>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, and Siyu Zhu.
-              </p>
-              <p class="meta">
-                <em>arXiv preprint</em>
-                <a href="https://arxiv.org/abs/2512.06112" target="_blank" rel="noreferrer">arXiv</a>
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section id="research" class="section">
-          <div class="section-title">
-            <h2>Research</h2>
-            <span></span>
-          </div>
-
-          <div class="rows">
-            <div class="row">
-              <div class="when">Focus</div>
-              <div>
-                <h3>Autonomous Driving Planning</h3>
-                <p>
-                  End-to-end driving systems that combine perception, reasoning, trajectory
-                  generation, and policy optimization.
-                </p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">Methods</div>
-              <div>
-                <h3>Generative Decision Models</h3>
-                <p>
-                  Masked diffusion, discrete flow matching, MoE architectures, and online
-                  reinforcement learning for multimodal driving behavior.
-                </p>
-              </div>
+            <p>
+              <strong>Description:</strong> A masked diffusion VLA framework with MoE and online
+              reinforcement learning for autonomous driving.
+            </p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2512.11872" target="_blank" rel="noreferrer">Paper</a>
             </div>
           </div>
-        </section>
+        </article>
 
-        <section id="education" class="section">
-          <div class="section-title">
-            <h2>Education</h2>
-            <span></span>
+        <article class="project-item">
+          <div class="project-image wam-flow" aria-hidden="true">
+            <div class="tag">Motion Planning</div>
+            <div class="visual-mark">WAM<br />Flow</div>
+            <div class="visual-road"></div>
           </div>
 
-          <div class="rows">
-            <div class="row">
-              <div class="when">Present</div>
-              <div>
-                <h3>Graduate Student in Computer Science</h3>
-                <p class="org">Fudan University</p>
-                <p>Advised by Prof. Siyu Zhu.</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">Before</div>
-              <div>
-                <h3>B.E. in Software Engineering</h3>
-                <p class="org">College of Software, Jilin University</p>
-              </div>
+          <div class="project-info">
+            <h3>
+              WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for
+              Autonomous Driving
+            </h3>
+            <p>
+              <strong>Authors:</strong> Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin
+              Shang, <b>Shan Luan</b>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu
+            </p>
+            <p>
+              <strong>Year:</strong> <span class="highlight">2025</span>
+              <span class="status">arXiv</span>
+            </p>
+            <p>
+              <strong>Description:</strong> Parallel coarse-to-fine motion planning with discrete
+              flow matching for autonomous driving.
+            </p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2512.06112" target="_blank" rel="noreferrer">Paper</a>
             </div>
           </div>
-        </section>
-      </main>
-    </div>
+        </article>
+      </section>
+    </main>
   </body>
 </html>
