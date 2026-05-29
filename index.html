@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Personal homepage of Shan Luan, a graduate student at Fudan University working on autonomous driving, VLA systems, and generative trajectory planning."
+    />
+    <meta name="theme-color" content="#f7f3ec" />
+    <title>Shan Luan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Shan Luan homepage">
+        <span class="brand-mark">SL</span>
+        <span>Shan Luan</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Fudan University · Computer Science</p>
+          <div class="profile-lockup">
+            <div class="emoji-avatar" role="img" aria-label="Emoji avatar">🤖</div>
+            <h1 id="hero-title">Shan Luan</h1>
+          </div>
+          <p class="lead">
+            Graduate student working on autonomous driving systems, vision-language-action models,
+            and generative motion planning.
+          </p>
+          <div class="hero-actions" aria-label="Profile links">
+            <a class="button primary" href="mailto:1423099710@qq.com">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 6h16v12H4z" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              Email
+            </a>
+            <a class="button secondary" href="https://github.com/Luan-Shan" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.2-3.5-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.3-.3-4.7-1.2-4.7-5A3.9 3.9 0 0 1 6.4 8.6c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5.2 0c2-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z"
+                />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="scene-panel">
+            <div class="road-grid">
+              <span class="lane lane-a"></span>
+              <span class="lane lane-b"></span>
+              <span class="lane lane-c"></span>
+              <span class="route route-a"></span>
+              <span class="route route-b"></span>
+              <span class="route route-c"></span>
+              <span class="vehicle ego"></span>
+              <span class="vehicle target target-a"></span>
+              <span class="vehicle target target-b"></span>
+              <span class="sensor sensor-a"></span>
+              <span class="sensor sensor-b"></span>
+              <span class="sensor sensor-c"></span>
+            </div>
+            <div class="metrics-strip">
+              <span>VLA</span>
+              <span>Diffusion</span>
+              <span>Planning</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section two-column">
+        <div>
+          <p class="section-label">About</p>
+          <h2>Building learned planners for complex driving scenes.</h2>
+        </div>
+        <div class="section-copy">
+          <p>
+            I am a graduate student in the School of Computer Science at Fudan University, advised
+            by Prof. Siyu Zhu. Before Fudan, I studied Software Engineering at the College of
+            Software, Jilin University.
+          </p>
+          <p>
+            My current interests center on autonomous driving, especially how multimodal perception,
+            vision-language-action reasoning, diffusion or flow-based generative models, and
+            reinforcement learning can produce safer and more expressive motion planning systems.
+          </p>
+        </div>
+      </section>
+
+      <section id="research" class="section">
+        <div class="section-heading">
+          <p class="section-label">Research</p>
+          <h2>Interests</h2>
+        </div>
+        <div class="interest-grid">
+          <article class="interest-card">
+            <span class="card-index">01</span>
+            <h3>Autonomous Driving</h3>
+            <p>
+              End-to-end planning systems that connect scene understanding, trajectory prediction,
+              and controllable driving behavior.
+            </p>
+          </article>
+          <article class="interest-card">
+            <span class="card-index">02</span>
+            <h3>Vision-Language-Action Models</h3>
+            <p>
+              VLA frameworks that use language-level reasoning and visual context to support
+              decision making in embodied driving tasks.
+            </p>
+          </article>
+          <article class="interest-card">
+            <span class="card-index">03</span>
+            <h3>Generative Motion Planning</h3>
+            <p>
+              Masked diffusion, discrete flow matching, and reinforcement learning for multimodal
+              and coarse-to-fine trajectory generation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="publications" class="section">
+        <div class="section-heading">
+          <p class="section-label">Publications</p>
+          <h2>Selected Work</h2>
+        </div>
+        <div class="publication-list">
+          <article class="publication">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3>
+                WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement
+                Learning for Autonomous Driving
+              </h3>
+              <p>
+                Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu,
+                <strong>Shan Luan</strong>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, and Siyu Zhu.
+              </p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2512.11872" target="_blank" rel="noreferrer">arXiv</a>
+                <span>cs.RO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3>
+                WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for
+                Autonomous Driving
+              </h3>
+              <p>
+                Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang,
+                <strong>Shan Luan</strong>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, and Siyu Zhu.
+              </p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2512.06112" target="_blank" rel="noreferrer">arXiv</a>
+                <span>cs.RO</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-band" aria-labelledby="contact-title">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2 id="contact-title">Open to research conversations and collaboration.</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:1423099710@qq.com">1423099710@qq.com</a>
+          <a href="https://github.com/Luan-Shan" target="_blank" rel="noreferrer">github.com/Luan-Shan</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Shan Luan</span>
+      <span>Built for GitHub Pages</span>
+    </footer>
+  </body>
+</html>
