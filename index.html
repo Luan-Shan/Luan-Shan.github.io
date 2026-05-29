@@ -212,10 +212,14 @@
   .proj-link svg { width: 14px; height: 14px; }
 
   /* education */
-  .edu { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .edu { display: grid; grid-template-columns: 60px 130px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: center; }
   .edu:last-child { border-bottom: none; }
+  .edu-logo { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--line-strong); overflow: hidden; }
+  .edu-logo img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+  .edu-logo .mono-mark { font-size: 26px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.02em; }
   .edu-year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .edu-school { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .edu-school .college { font-weight: 400; color: var(--muted); font-size: 16px; letter-spacing: 0; }
   .edu-deg { font-size: 16px; color: var(--ink-2); }
   .edu-deg .dept { color: var(--muted); }
 
@@ -243,7 +247,9 @@
     :root { --pad-x: 22px; }
     h1.name { font-size: 42px; }
     header { padding: 60px 0 48px; }
-    .pub, .edu { grid-template-columns: 1fr; gap: 10px; }
+    .pub { grid-template-columns: 1fr; gap: 10px; }
+    .edu { grid-template-columns: 52px 1fr; gap: 16px; row-gap: 4px; }
+    .edu-year { grid-column: 2; }
     .role { font-size: 19px; }
   }
 </style>
@@ -301,7 +307,7 @@
         <span class="sec-rule"></span>
       </div>
       <div class="about-grid reveal">
-        <p>I'm a graduate student in <b>Computer Science &amp; Technology</b> at Fudan University (2025–2028), advised by <b>Prof. Siyu Zhu</b> in the Fudan Generative Vision Lab. Before that, I earned my B.Eng. in <b>Software Engineering</b> from Jilin University (2021–2025).</p>
+        <p>I'm a graduate student in <b>Computer Science &amp; Technology</b> at Fudan University (2025–2028), advised by <b>Prof. Siyu Zhu</b> in the Fudan Generative Vision Lab.</p>
         <p>My research applies <b>generative models to autonomous driving</b> — masked-diffusion vision-language-action (VLA) frameworks and discrete flow matching for motion planning. I'm interested in making driving policies more controllable, efficient, and reliable, and in building open-source systems that turn these ideas into things people can run.</p>
         <div class="interests">
           <span class="tag">Autonomous Driving</span>
@@ -395,16 +401,18 @@
       </div>
       <div class="reveal">
         <div class="edu">
+          <div class="edu-logo"><img src="assets/fudan.svg" alt="Fudan University crest" /></div>
           <div class="edu-year">2025 — 2028</div>
           <div class="edu-body">
-            <div class="edu-school">Fudan University</div>
-            <div class="edu-deg">M.S. in Computer Science &amp; Technology <span class="dept">· Generative Vision Lab, advised by Prof. Siyu Zhu</span></div>
+            <div class="edu-school">Fudan University <span class="college">· College of Computer Science and Artificial Intelligence</span></div>
+            <div class="edu-deg">M.S. in Computer Science &amp; Technology <span class="dept">· advised by Prof. Siyu Zhu</span></div>
           </div>
         </div>
         <div class="edu">
+          <div class="edu-logo"><img src="assets/jilin.svg" alt="Jilin University crest" /></div>
           <div class="edu-year">2021 — 2025</div>
           <div class="edu-body">
-            <div class="edu-school">Jilin University</div>
+            <div class="edu-school">Jilin University <span class="college">· College of Software</span></div>
             <div class="edu-deg">B.Eng. in Software Engineering</div>
           </div>
         </div>
