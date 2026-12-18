@@ -1,464 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shan Luan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shan Luan · 栾山 | Fudan University</title>
+<meta name="description" content="Shan Luan, graduate researcher at Fudan University. Driving world models, vision-language-action models and motion planning.">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-soft: #f5f5f3;
-    --bg-card: #fbfbfa;
-    --ink: #111111;
-    --ink-2: #3a3a38;
-    --muted: #8a8a84;
-    --line: #e6e6e2;
-    --line-strong: #d6d6d0;
-    --accent: #1a48ff;
-    --accent-soft: #eef1ff;
-
-    --sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-    --maxw: 1080px;
-    --pad-x: 40px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad-x); }
-
-  /* ---------- mono label ---------- */
-  .mono {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ---------- nav ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255,255,255,0.78);
-    backdrop-filter: saturate(180%) blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    max-width: var(--maxw); margin: 0 auto;
-    padding: 16px var(--pad-x);
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px;
-  }
-  .nav-name {
-    font-family: var(--mono);
-    font-size: 14px; font-weight: 600;
-    letter-spacing: 0.02em;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .nav-name .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  .nav-links { display: flex; align-items: center; gap: 28px; }
-  .nav-links a {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: 0.04em;
-    color: var(--ink-2);
-    position: relative;
-    padding: 4px 0;
-    transition: color .18s ease;
-  }
-  .nav-links a::after {
-    content: ""; position: absolute; left: 0; bottom: -2px;
-    width: 0; height: 1.5px; background: var(--accent);
-    transition: width .22s ease;
-  }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-cta {
-    font-family: var(--mono); font-size: 12.5px;
-    border: 1px solid var(--line-strong); border-radius: 999px;
-    padding: 7px 16px; color: var(--ink);
-    transition: all .18s ease;
-  }
-  .nav-cta:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
-
-  /* ---------- hero ---------- */
-  header { padding: 96px 0 72px; }
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 56px;
-    align-items: center;
-  }
-  .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
-  .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: #1ec96b; box-shadow: 0 0 0 0 rgba(30,201,107,.5); animation: pulse 2.4s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(30,201,107,.45);} 70%{ box-shadow:0 0 0 9px rgba(30,201,107,0);} 100%{box-shadow:0 0 0 0 rgba(30,201,107,0);} }
-
-  h1.name {
-    font-size: 72px; line-height: 1.02; font-weight: 600;
-    letter-spacing: -0.02em; margin-bottom: 4px;
-  }
-  .name-cn { font-size: 22px; color: var(--muted); font-weight: 400; margin-bottom: 26px; letter-spacing: 0.04em; }
-  .role {
-    font-size: 21px; line-height: 1.5; color: var(--ink-2);
-    max-width: 30ch; margin-bottom: 14px;
-  }
-  .role b { color: var(--ink); font-weight: 600; }
-  .advise { font-size: 16px; color: var(--muted); margin-bottom: 30px; }
-  .advise a { color: var(--ink-2); border-bottom: 1px solid var(--line-strong); transition: border-color .18s; }
-  .advise a:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* avatar */
-  .avatar {
-    width: 196px; height: 196px; border-radius: 50%;
-    background:
-      radial-gradient(120% 120% at 30% 25%, #eef1ff 0%, #f4f4f1 55%, #ededea 100%);
-    border: 1px solid var(--line);
-    display: grid; place-items: center;
-    font-size: 96px; line-height: 1;
-    box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 26px 50px -28px rgba(26,72,255,.28);
-    position: relative;
-    user-select: none;
-  }
-  .avatar::after {
-    content: ""; position: absolute; inset: -1px; border-radius: 50%;
-    box-shadow: inset 0 1px 2px rgba(255,255,255,.9);
-    pointer-events: none;
-  }
-
-  /* link row */
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .link-pill {
-    display: inline-flex; align-items: center; gap: 9px;
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.01em;
-    border: 1px solid var(--line-strong); border-radius: 10px;
-    padding: 9px 14px 9px 12px; background: var(--bg-card);
-    color: var(--ink); transition: all .18s ease;
-  }
-  .link-pill svg { width: 16px; height: 16px; flex: none; }
-  .link-pill:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 8px 18px -12px rgba(0,0,0,.3); }
-  .link-pill .arrow { color: var(--muted); transition: transform .18s, color .18s; }
-  .link-pill:hover .arrow { transform: translate(2px,-2px); color: var(--accent); }
-
-  /* ---------- section scaffold ---------- */
-  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
-  .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 40px; }
-  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
-  .sec-title { font-size: 15px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
-  .sec-rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
-
-  /* about */
-  .about-grid { display: grid; grid-template-columns: 1fr; gap: 22px; max-width: 760px; }
-  .about-grid p { font-size: 19px; line-height: 1.66; color: var(--ink-2); }
-  .about-grid p b { color: var(--ink); font-weight: 600; }
-  .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .tag {
-    font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em;
-    color: var(--ink-2); background: var(--bg-soft);
-    border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px;
-  }
-
-  /* publications */
-  .pub { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .pub:last-child { border-bottom: none; }
-  .pub-venue { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 4px; }
-  .pub-venue .year { display: block; color: var(--ink); font-weight: 600; font-size: 13px; margin-bottom: 3px; }
-  .pub-title { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 7px; }
-  .pub-authors { font-size: 15.5px; color: var(--ink-2); margin-bottom: 12px; }
-  .pub-authors .me { color: var(--accent); font-weight: 600; }
-  .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pub-links a {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase;
-    border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 10px; color: var(--ink-2);
-    transition: all .16s ease;
-  }
-  .pub-links a:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .pub-note { font-size: 14px; color: var(--muted); font-family: var(--mono); margin-top: 6px; }
-
-  /* projects */
-  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .proj {
-    border: 1px solid var(--line); border-radius: 16px; padding: 26px;
-    background: var(--bg-card); transition: all .2s ease; position: relative; overflow: hidden;
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .proj:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 22px 44px -30px rgba(0,0,0,.35); }
-  .proj-top { display: flex; align-items: center; justify-content: space-between; }
-  .proj-badge { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 4px 9px; }
-  .proj-icon { color: var(--muted); }
-  .proj h3 { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
-  .proj p { font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
-  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .proj-stack span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 8px; }
-  .proj-link { font-family: var(--mono); font-size: 12.5px; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; }
-  .proj-link:hover { color: var(--accent); }
-  .proj-link svg { width: 14px; height: 14px; }
-
-  /* education */
-  .edu { display: grid; grid-template-columns: 60px 130px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: center; }
-  .edu:last-child { border-bottom: none; }
-  .edu-logo { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--line-strong); overflow: hidden; }
-  .edu-logo img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
-  .edu-logo .mono-mark { font-size: 26px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.02em; }
-  .edu-year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .edu-school { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .edu-school .college { font-weight: 400; color: var(--muted); font-size: 16px; letter-spacing: 0; }
-  .edu-deg { font-size: 16px; color: var(--ink-2); }
-  .edu-deg .dept { color: var(--muted); }
-
-  /* footer */
-  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; margin-top: 16px; }
-  .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-  .foot-links { display: flex; gap: 22px; }
-  .foot-links a { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); transition: color .16s; }
-  .foot-links a:hover { color: var(--accent); }
-  .foot-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-  /* reveal */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-
-  /* responsive */
-  @media (max-width: 860px) {
-    h1.name { font-size: 54px; }
-    .hero { grid-template-columns: 1fr; gap: 36px; }
-    .avatar { width: 132px; height: 132px; font-size: 64px; order: -1; }
-    .proj-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-  }
-  @media (max-width: 600px) {
-    :root { --pad-x: 22px; }
-    h1.name { font-size: 42px; }
-    header { padding: 60px 0 48px; }
-    .pub { grid-template-columns: 1fr; gap: 10px; }
-    .edu { grid-template-columns: 52px 1fr; gap: 16px; row-gap: 4px; }
-    .edu-year { grid-column: 2; }
-    .role { font-size: 19px; }
-  }
+*{box-sizing:border-box}
+:root{--ink:#152641;--soft:#50617a;--blue:#1455b8;--line:#dfe6ef;scroll-padding-top:88px}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover,summary:hover{text-decoration:underline}
+button,summary{font:inherit;cursor:pointer;color:var(--blue)}
+button{background:none;padding:0;border:0}
+nav{background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+.wrap,main,footer{width:min(1120px,92%);margin:auto}
+.wrap,.brand,.contact,.links,.school,footer,.bar{display:flex;align-items:center;gap:20px}
+.wrap{height:68px;font-size:14px;font-weight:550;gap:30px}
+.wrap a{color:var(--ink)}
+.wrap a:hover{color:var(--blue)}
+.brand{margin-right:auto;gap:10px;font-size:18px;letter-spacing:-.5px}
+.brand svg{width:34px}
+main{padding-top:30px}
+section{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #233a6107;padding:30px 34px;margin-bottom:24px}
+#about{display:grid;grid-template-columns:1.12fr 1fr;gap:34px;align-items:center;padding:36px;background:linear-gradient(115deg,#fff 42%,#e7efff)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(38px,4.2vw,58px);line-height:1.15;letter-spacing:-2.6px}
+h1 span{font:normal .55em "Songti SC",serif;letter-spacing:2px;color:var(--soft);white-space:nowrap}
+h2{font-size:24px;letter-spacing:-.8px;line-height:1.3}
+h3{font-size:19px;line-height:1.42;letter-spacing:-.35px}
+h3 a{color:inherit}
+p{margin:14px 0;color:var(--soft)}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
+.contact{margin-top:22px;gap:12px;flex-wrap:wrap}
+.contact a,.links a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:8px;padding:8px 15px;background:#edf4ff}
+.contact a:first-child{background:var(--blue);color:white}
+.contact a:hover,.links a:hover{background:#153d77;color:white;text-decoration:none}
+.contact svg{width:17px}
+figure{background:#102440;color:white;border-radius:14px;overflow:hidden;box-shadow:0 14px 26px #122b5825}
+.screen{position:relative;aspect-ratio:1280/704}
+video{width:100%;height:100%;display:block}
+#play{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 45%,#05163199);color:white}
+#play span{display:grid;place-items:center;margin:auto;width:56px;height:56px;border-radius:50%;background:#102440a8;border:2px solid white;font-size:22px;padding-left:4px;transition:transform .2s}
+#play:hover span{transform:scale(1.12)}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;font-size:14px}
+figcaption a{color:#c1dbff}
+#news{display:grid;grid-template-columns:18% 1fr;align-items:start}
+.event{display:grid;grid-template-columns:108px 1fr;position:relative;padding:0 0 14px 22px;border-left:1px solid #cedbf0;font-size:15px}
+.event:last-child{padding-bottom:0}
+.event:before{content:"";width:9px;height:9px;position:absolute;left:-5px;top:7px;background:#3976cd;border-radius:100%;box-shadow:0 0 0 4px #eef5ff}
+time,.date{color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.bar small{color:var(--soft)}
+article{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+article:last-child{border:0;padding-bottom:4px}
+.figure{position:relative;background:white;border:1px solid var(--line);border-radius:12px;padding:10px;transition:box-shadow .2s}
+.figure:hover{box-shadow:0 6px 20px #14356922}
+.figure img{width:100%;display:block}
+.figure:after{content:"⤢";position:absolute;right:5px;bottom:5px;background:#152641df;color:white;border-radius:6px;width:26px}
+.meta{display:flex;gap:12px;align-items:center;color:var(--soft);font-size:13px;font-weight:600;margin-bottom:10px;flex-wrap:wrap}
+.meta b{background:#184fa6;color:white;padding:3px 10px;border-radius:5px}
+#sim .meta b{background:#006b5c}
+article p{font-size:15px;margin:9px 0 14px}
+strong{color:var(--ink);font-weight:700}
+.links{gap:8px;flex-wrap:wrap}
+.links a{padding:5px 12px;font-size:13px}
+summary{font-size:14px;font-weight:600}
+details{margin-top:12px}
+.school{margin-top:24px;line-height:1.5;color:var(--soft);font-size:15px}
+.school strong{display:block;font-size:17px}
+.school img{width:56px;height:56px}
+.date{margin-left:auto;white-space:nowrap}
+footer{justify-content:space-between;font-size:14px;color:var(--soft);padding:8px 0 36px}
+dialog{width:min(94vw,1500px);border:none;border-radius:12px;padding:14px;color:var(--ink)}
+dialog::backdrop{background:#06162cdc}
+dialog img{width:100%;display:block;max-height:75vh;object-fit:contain}
+dialog button{font-size:16px;padding:6px}
+@media(max-width:880px){
+#about{grid-template-columns:1fr;gap:24px}
+#news{grid-template-columns:1fr;gap:20px}
+.event{margin-left:5px}
+article{gap:20px}
+}
+@media(max-width:670px){
+.wrap{gap:14px;font-size:13px;height:58px}
+.brand span,.wrap a[href="#about"]:not(.brand){display:none}
+main{padding-top:16px}
+section,#about{padding:21px 18px;margin-bottom:16px;border-radius:13px}
+article{grid-template-columns:1fr;padding:22px 0}
+.event{grid-template-columns:1fr;padding-left:16px}
+.school{display:grid;grid-template-columns:44px 1fr;gap:6px 12px}
+.school img{width:44px;height:44px}
+.date{grid-column:2;margin:0}
+.bar{gap:8px}
+h2{font-size:22px}
+.contact a{padding:7px 10px;font-size:13px}
+figcaption,footer{font-size:12px}
+figcaption{padding:10px}
+body{font-size:15px}
+}
+.identity{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.avatar{width:clamp(76px,8vw,112px);flex:none;cursor:zoom-in}
+.avatar img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 3px 12px #56382426}
+h1{font-size:clamp(34px,3.9vw,52px)}
+@media(max-width:540px){
+.eyebrow{font-size:10px;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(26px,8vw,36px);letter-spacing:-1px}
+h1 span{display:block;margin-top:6px}
+}
 </style>
 </head>
-<body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="nav-name" href="#top"><span class="dot"></span>Shan&nbsp;Luan</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-    </div>
-    <a class="nav-cta" href="mailto:1423099710@qq.com">Get in touch</a>
-  </div>
-</nav>
-
-<header id="top">
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-text">
-        <div class="eyebrow">
-          <span class="pulse"></span>
-          <span class="mono">Open to research collaborations</span>
-        </div>
-        <h1 class="name">Shan Luan</h1>
-        <div class="name-cn">栾山</div>
-        <p class="role">Graduate researcher in <b>Computer Science</b> at <b>Fudan University</b>, working on generative models for <b>autonomous driving</b>.</p>
-        <p class="advise">Advised by <a href="https://sites.google.com/site/zhusiyucs/home" target="_blank" rel="noopener">Prof. Siyu Zhu</a> · Fudan Generative Vision Lab</p>
-        <div class="links">
-          <a class="link-pill" href="https://github.com/Luan-Shan" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
-            github.com/Luan-Shan
-            <span class="arrow">↗</span>
-          </a>
-          <a class="link-pill" href="mailto:1423099710@qq.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            1423099710@qq.com
-          </a>
-        </div>
-      </div>
-      <div class="avatar" id="avatar" title="Tap to change emoji">🧑‍💻</div>
-    </div>
-  </div>
-</header>
-
+<body id="top">
+<nav aria-label="Main"><div class="wrap">
+<a class="brand" href="#top" aria-label="Shan Luan home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#154ea6"/><path d="M5 26 14 9h6L11 26zm10 0 9-17h3l-6 13h10l-2 4z" fill="white"/></svg><span>Shan Luan</span></a>
+<a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#education">Education</a>
+</div></nav>
 <main>
-  <section class="block" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">01</span>
-        <span class="sec-title">About</span>
-        <span class="sec-rule"></span>
-      </div>
-      <div class="about-grid reveal">
-        <p>I'm a graduate student in <b>Computer Science &amp; Technology</b> at Fudan University (2025–2028), advised by <b>Prof. Siyu Zhu</b> in the Fudan Generative Vision Lab.</p>
-        <p>My research applies <b>generative models to autonomous driving</b> — masked-diffusion vision-language-action (VLA) frameworks and discrete flow matching for motion planning. I'm interested in making driving policies more controllable, efficient, and reliable, and in building open-source systems that turn these ideas into things people can run.</p>
-        <div class="interests">
-          <span class="tag">Autonomous Driving</span>
-          <span class="tag">Vision-Language-Action</span>
-          <span class="tag">Diffusion Models</span>
-          <span class="tag">Flow Matching</span>
-          <span class="tag">Motion Planning</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="publications">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">02</span>
-        <span class="sec-title">Publications</span>
-        <span class="sec-rule"></span>
-      </div>
-      <div class="reveal">
-        <div class="pub">
-          <div class="pub-venue"><span class="year">2025</span>arXiv · 2512.11872</div>
-          <div class="pub-body">
-            <div class="pub-title">WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement Learning for Autonomous Driving</div>
-            <div class="pub-authors">Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu, <span class="me">Shan Luan</span>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2512.11872" target="_blank" rel="noopener">arXiv</a>
-              <a href="https://github.com/fudan-generative-vision/WAM-Diff" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="pub-venue"><span class="year">2025</span>arXiv · 2512.06112</div>
-          <div class="pub-body">
-            <div class="pub-title">WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for Autonomous Driving</div>
-            <div class="pub-authors">Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang, <span class="me">Shan Luan</span>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2512.06112" target="_blank" rel="noopener">arXiv</a>
-              <a href="https://github.com/fudan-generative-vision/WAM-Flow" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">03</span>
-        <span class="sec-title">Projects</span>
-        <span class="sec-rule"></span>
-      </div>
-      <div class="proj-grid">
-        <div class="proj reveal">
-          <div class="proj-top">
-            <span class="proj-badge">Autonomous Driving</span>
-            <span class="proj-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg></span>
-          </div>
-          <h3>WAM-Diff</h3>
-          <p>A masked-diffusion VLA framework with mixture-of-experts and online reinforcement learning for end-to-end autonomous driving.</p>
-          <div class="proj-stack"><span>PyTorch</span><span>Diffusion VLA</span><span>MoE + RL</span></div>
-          <a class="proj-link" href="https://github.com/fudan-generative-vision/WAM-Diff" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
-            View repository ↗
-          </a>
-        </div>
-        <div class="proj reveal">
-          <div class="proj-top">
-            <span class="proj-badge">Autonomous Driving</span>
-            <span class="proj-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg></span>
-          </div>
-          <h3>WAM-Flow</h3>
-          <p>Parallel coarse-to-fine motion planning via discrete flow matching, generating accurate driving trajectories in few inference steps.</p>
-          <div class="proj-stack"><span>PyTorch</span><span>Flow Matching</span><span>Planning</span></div>
-          <a class="proj-link" href="https://github.com/fudan-generative-vision/WAM-Flow" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
-            View repository ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="education">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-num">04</span>
-        <span class="sec-title">Education</span>
-        <span class="sec-rule"></span>
-      </div>
-      <div class="reveal">
-        <div class="edu">
-          <div class="edu-logo"><img src="assets/fudan.svg" alt="Fudan University crest" /></div>
-          <div class="edu-year">2025 — 2028</div>
-          <div class="edu-body">
-            <div class="edu-school">Fudan University <span class="college">· College of Computer Science and Artificial Intelligence</span></div>
-            <div class="edu-deg">M.S. in Computer Science &amp; Technology <span class="dept">· advised by Prof. Siyu Zhu</span></div>
-          </div>
-        </div>
-        <div class="edu">
-          <div class="edu-logo"><img src="assets/jilin.svg" alt="Jilin University crest" /></div>
-          <div class="edu-year">2021 — 2025</div>
-          <div class="edu-body">
-            <div class="edu-school">Jilin University <span class="college">· College of Software</span></div>
-            <div class="edu-deg">B.Eng. in Software Engineering</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="about">
+<div>
+<div class="identity">
+<button class="avatar" aria-label="Enlarge profile image"><img src="assets/avatar.jpg" alt="Profile avatar" width="946" height="1276"></button>
+<div><div class="eyebrow">Fudan University · Shanghai</div>
+<h1>Shan Luan <span lang="zh">栾山</span></h1></div>
+</div>
+<p>I'm a master's student in Computer Science and Technology at <strong>Fudan University</strong>, advised by <a href="https://sites.google.com/site/zhusiyucs/home">Prof. Siyu Zhu</a> in the Fudan Generative Vision Lab.</p>
+<p>I study how generative models can simulate traffic and plan a car’s next move. My research spans driving world models, vision-language-action models and flow matching.</p>
+<div class="contact"><a href="mailto:1423099710@qq.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>1423099710@qq.com</a><a href="https://github.com/Luan-Shan">GitHub ↗</a></div>
+</div>
+<figure id="projects">
+<div class="screen"><video playsinline muted preload="none" poster="assets/urban.jpg" aria-label="WAM-Sim generated urban traffic"></video><button id="play" aria-label="Play WAM-Sim urban traffic demo"><span>▶</span></button></div>
+<figcaption><b>WAM-Sim · Urban traffic</b><a href="https://fudan-generative-vision.github.io/WAM-Sim/">Project page ↗</a></figcaption>
+</figure>
+</section>
+<section id="news"><h2>News</h2><div>
+<div class="event"><b>ICLR</b><span><a href="#sim">WAM-Sim0.1</a> was accepted at ICLR. I’m a co-first author.</span></div>
+<div class="event"><time datetime="2026-11">Nov 2026</time><span>We released the <a href="https://fudan-generative-vision.github.io/WAM-Sim/">WAM-Sim demos</a> and <a href="https://arxiv.org/abs/2611.07939">preprint</a>.</span></div>
+<div class="event"><time datetime="2026-02">Feb 2026</time><span><a href="#flow">WAM-Flow</a> was accepted at <strong>CVPR 2026</strong>.</span></div>
+</div></section>
+<section id="publications">
+<div class="bar"><h2>Selected Publications</h2><small>* Equal contribution</small></div>
+<article id="sim">
+<button class="figure" aria-label="Enlarge WAM-Sim0.1 architecture"><img src="assets/sim.jpg" alt="WAM-Sim0.1 architecture diagram"></button>
+<div>
+<div class="meta"><b>ICLR · Accepted</b>Driving simulation · Co-first author</div>
+<h3><a href="https://arxiv.org/abs/2611.07939">WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation</a></h3>
+<p>Jiahao Cui*, Jiaye Li*, Wenhao Zhang*, Yaoyi Li*, <strong>Shan Luan*</strong>, Quanhui Tang, Jianhua Han, Lin Cheng, Hang Xu, Siyu Zhu</p>
+<div class="links"><a href="https://arxiv.org/pdf/2611.07939">PDF</a><a href="https://arxiv.org/abs/2611.07939">arXiv</a><a href="https://fudan-generative-vision.github.io/WAM-Sim/">Project &amp; demos ↗</a></div>
+<details><summary>Research summary</summary><p>A driving simulator needs to remember vehicles even when they disappear behind other objects. WAM-Sim stores road geometry, background appearance and vehicle identities separately. Online reinforcement learning improves visual detail and physical plausibility over long simulations.</p></details>
+</div>
+</article>
+<article id="flow">
+<button class="figure" aria-label="Enlarge WAM-Flow architecture"><img src="assets/Flow.jpg" alt="WAM-Flow architecture diagram"></button>
+<div>
+<div class="meta"><b>CVPR 2026</b>Motion planning</div>
+<h3><a href="https://arxiv.org/abs/2512.06112">WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for Autonomous Driving</a></h3>
+<p>Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang, <strong>Shan Luan</strong>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</p>
+<div class="links"><a href="https://arxiv.org/pdf/2512.06112">PDF</a><a href="https://arxiv.org/abs/2512.06112">arXiv</a><a href="https://github.com/fudan-generative-vision/WAM-Flow">Code ↗</a></div>
+<details><summary>Research summary</summary><p>WAM-Flow generates candidate driving trajectories in parallel and refines them from coarse to fine using discrete flow matching.</p></details>
+</div>
+</article>
+<article id="diff">
+<button class="figure" aria-label="Enlarge WAM-Diff architecture"><img src="assets/Diff.jpg" alt="WAM-Diff architecture diagram"></button>
+<div>
+<div class="meta"><b>arXiv 2025</b>Vision-language-action</div>
+<h3><a href="https://arxiv.org/abs/2512.11872">WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement Learning for Autonomous Driving</a></h3>
+<p>Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu, <strong>Shan Luan</strong>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</p>
+<div class="links"><a href="https://arxiv.org/pdf/2512.11872">PDF</a><a href="https://arxiv.org/abs/2512.11872">arXiv</a><a href="https://github.com/fudan-generative-vision/WAM-Diff">Code ↗</a></div>
+<details><summary>Research summary</summary><p>WAM-Diff combines masked diffusion, a mixture of experts and online reinforcement learning to predict driving actions from visual and language inputs.</p></details>
+</div>
+</article>
+</section>
+<section id="education"><h2>Education</h2>
+<div class="school"><img src="assets/fudan.svg" alt=""><div><strong>Fudan University</strong>M.S. in Computer Science and Technology<br>College of Computer Science and Artificial Intelligence</div><span class="date">2025 – 2028</span></div>
+<div class="school"><img src="assets/jilin.svg" alt=""><div><strong>Jilin University</strong>B.Eng. in Software Engineering<br>College of Software</div><span class="date">2021 – 2025</span></div>
+</section>
 </main>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-links">
-      <a href="https://github.com/Luan-Shan" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:1423099710@qq.com">Email</a>
-    </div>
-    <div class="foot-meta">© 2026 Shan Luan · 栾山 · Shanghai, CN</div>
-  </div>
-</footer>
-
+<footer><span>© 2026 Shan Luan · Shanghai, China</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Image preview"><div class="bar"><a target="_blank" rel="noopener">Open full size ↗</a><button>Close ×</button></div><img alt=""></dialog>
 <script>
-  // scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  // emoji avatar swap (persists)
-  const avatar = document.getElementById('avatar');
-  const EMOJIS = ['🧑‍💻','🏔️','🗻','🐱','🤓','🧗','🚀','🦊','🌊','🎓','👨‍🔬','⛰️'];
-  const saved = localStorage.getItem('sl-avatar');
-  if (saved) avatar.textContent = saved;
-  avatar.style.cursor = 'pointer';
-  avatar.addEventListener('click', () => {
-    let cur = EMOJIS.indexOf(avatar.textContent.trim());
-    const next = EMOJIS[(cur + 1) % EMOJIS.length];
-    avatar.textContent = next;
-    localStorage.setItem('sl-avatar', next);
-  });
+const preview = document.querySelector('dialog');
+document.querySelectorAll('.figure,.avatar').forEach(button => {
+  button.onclick = () => {
+    const figure = button.querySelector('img');
+    preview.querySelector('a').href = figure.src;
+    preview.querySelector('img').src = figure.src;
+    preview.querySelector('img').alt = figure.alt;
+    preview.showModal();
+  };
+});
+preview.querySelector('button').onclick = () => preview.close();
+preview.onclick = event => { if (event.target === preview) preview.close(); };
+const video = document.querySelector('video');
+const play = document.querySelector('#play');
+play.onclick = async () => {
+  play.hidden = true;
+  video.controls = true;
+  video.src = 'https://cdn.aondata.work/WAM-Sim/video_materials/long_horizon_3.mp4';
+  try { await video.play(); }
+  catch {
+    play.hidden = false;
+    video.controls = false;
+    play.textContent = 'Watch on the project page ↗';
+    play.onclick = () => location.href = document.querySelector('figcaption a').href;
+  }
+};
 </script>
-
-<template id="__bundler_thumbnail">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <rect width="100" height="100" fill="#1a48ff"/>
-    <circle cx="50" cy="42" r="16" fill="#ffffff"/>
-    <rect x="30" y="64" width="40" height="8" rx="4" fill="#ffffff"/>
-  </svg>
-</template>
-
 </body>
 </html>
