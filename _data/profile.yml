@@ -1,0 +1,23 @@
+primary_name: "Shan Luan 栾山"
+secondary_name: ""
+navbar_name: "Shan Luan"
+positions:
+  - name: Master's Student
+  - name: Fudan University
+email: "1423099710@qq.com"
+github: Luan-Shan
+portrait_url: /assets/avatar.jpg
+short_bio_text_justify: false
+short_bio: >-
+  <p>I am a master's student in Computer Science and Technology at Fudan University, advised by <a href="https://sites.google.com/site/zhusiyucs/home">Prof. Siyu Zhu</a> in the Fudan Generative Vision Lab.</p>
+  <p>My research interests include computer vision, autonomous driving and world models. I study how generative models can simulate traffic and plan vehicle trajectories using masked diffusion and flow matching.</p>
+  <p>I am open to research collaborations. Feel free to <a href="mailto:1423099710@qq.com">get in touch</a>.</p>
+education:
+  - name: Fudan University
+    logo: /assets/fudan.svg
+    position: College of Computer Science and Artificial Intelligence<br/>M.S. in Computer Science and Technology
+    date: 2025 - 2028
+  - name: Jilin University
+    logo: /assets/jilin.svg
+    position: College of Software<br/>B.Eng. in Software Engineering
+    date: 2021 - 2025

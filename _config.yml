@@ -1,0 +1,9 @@
+baseurl: ""
+url: "https://luan-shan.github.io"
+timezone: Asia/Shanghai
+markdown: kramdown
+future: true
+collections:
+  - publications
+  - news
+  - showcase

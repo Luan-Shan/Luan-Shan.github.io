@@ -1,79 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shan Luan · 栾山 | Fudan University</title>
-<meta name="description" content="Shan Luan, graduate researcher at Fudan University. Driving world models, vision-language-action models and motion planning.">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body id="top">
-<nav aria-label="Main"><div class="wrap">
-<a class="brand" href="#top" aria-label="Shan Luan home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#154ea6"/><path d="M5 26 14 9h6L11 26zm10 0 9-17h3l-6 13h10l-2 4z" fill="white"/></svg><span>Shan Luan</span></a>
-<a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#education">Education</a>
-</div></nav>
-<main>
-<section id="about">
-<div>
-<div class="identity">
-<button class="avatar" aria-label="Enlarge profile image"><img src="assets/avatar.jpg" alt="Profile avatar" width="946" height="1276"></button>
-<div><div class="eyebrow">Fudan University · Shanghai</div>
-<h1>Shan Luan <span lang="zh">栾山</span></h1></div>
+---
+layout: default
+title : Homepage
+navbar_title: Home
+---
+
+<div class="row">
+    <div class="col-lg-3 col-md-4">
+        {% include widgets/profile_card_mini.html %}
+    </div>
+    <div class="col-lg-9 col-md-8">
+
+        {% include widgets/profile_card_bio_only.html %}
+
+        <!-- Debugging widgets -->
+        {% include widgets/debug_repo_name.html %}
+        {% include widgets/debug_url.html %}
+
+        {% if site.data.display.homepage.show_experience %}
+            {% include widgets/experience_card.html %}
+        {% endif %}
+
+        {% if site.data.display.homepage.show_news %}
+        {% assign count_news = site.news | size %}
+        {% if count_news > 0 %}
+        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+        {% endif %}
+        {% endif %}
+
+        {% if site.data.display.homepage.show_selected_publications %}
+        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+        {%
+        include widgets/publication_card.html
+        publications=pubs
+        title='<i class="fas fa-star"></i> Selected Publications'
+        %}
+        {% endif %}
+    </div>
 </div>
-<p>I'm a master's student in Computer Science and Technology at <strong>Fudan University</strong>, advised by <a href="https://sites.google.com/site/zhusiyucs/home">Prof. Siyu Zhu</a> in the Fudan Generative Vision Lab.</p>
-<p>I study how generative models can simulate traffic and plan a car’s next move. My research spans driving world models, vision-language-action models and flow matching.</p>
-<div class="contact"><a href="mailto:1423099710@qq.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>1423099710@qq.com</a><a href="https://github.com/Luan-Shan">GitHub ↗</a></div>
-</div>
-<figure id="projects">
-<div class="screen"><video playsinline muted preload="none" poster="assets/urban.jpg" aria-label="WAM-Sim generated urban traffic"></video><button id="play" aria-label="Play WAM-Sim urban traffic demo"><span>▶</span></button></div>
-<figcaption><b>WAM-Sim · Urban traffic</b><a href="https://fudan-generative-vision.github.io/WAM-Sim/">Project page ↗</a></figcaption>
-</figure>
-</section>
-<section id="news"><h2>News</h2><div>
-<div class="event"><b>ICLR 2027</b><span><a href="#sim">WAM-Sim0.1</a> was accepted at ICLR 2027. I’m a co-first author.</span></div>
-<div class="event"><time datetime="2026-11">Nov 2026</time><span>We released the <a href="https://fudan-generative-vision.github.io/WAM-Sim/">WAM-Sim demos</a> and <a href="https://arxiv.org/abs/2611.07939">preprint</a>.</span></div>
-<div class="event"><time datetime="2026-02">Feb 2026</time><span><a href="#flow">WAM-Flow</a> was accepted at <strong>CVPR 2026</strong>.</span></div>
-</div></section>
-<section id="publications">
-<div class="bar"><h2>Selected Publications</h2><small>* Equal contribution</small></div>
-<article id="sim">
-<button class="figure" aria-label="Enlarge WAM-Sim0.1 architecture"><img src="assets/sim.jpg" alt="WAM-Sim0.1 architecture diagram"></button>
-<div>
-<div class="meta"><b>ICLR 2027 · Accepted</b>Driving simulation · Co-first author</div>
-<h3><a href="https://arxiv.org/abs/2611.07939">WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation</a></h3>
-<p>Jiahao Cui*, Jiaye Li*, Wenhao Zhang*, Yaoyi Li*, <strong>Shan Luan*</strong>, Quanhui Tang, Jianhua Han, Lin Cheng, Hang Xu, Siyu Zhu</p>
-<div class="links"><a href="https://arxiv.org/pdf/2611.07939">PDF</a><a href="https://arxiv.org/abs/2611.07939">arXiv</a><a href="https://fudan-generative-vision.github.io/WAM-Sim/">Project &amp; demos ↗</a></div>
-<details><summary>Research summary</summary><p>A driving simulator needs to remember vehicles even when they disappear behind other objects. WAM-Sim stores road geometry, background appearance and vehicle identities separately. Online reinforcement learning improves visual detail and physical plausibility over long simulations.</p></details>
-</div>
-</article>
-<article id="flow">
-<button class="figure" aria-label="Enlarge WAM-Flow architecture"><img src="assets/Flow.jpg" alt="WAM-Flow architecture diagram"></button>
-<div>
-<div class="meta"><b>CVPR 2026</b>Motion planning</div>
-<h3><a href="https://arxiv.org/abs/2512.06112">WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for Autonomous Driving</a></h3>
-<p>Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang, <strong>Shan Luan</strong>, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</p>
-<div class="links"><a href="https://arxiv.org/pdf/2512.06112">PDF</a><a href="https://arxiv.org/abs/2512.06112">arXiv</a><a href="https://github.com/fudan-generative-vision/WAM-Flow">Code ↗</a></div>
-<details><summary>Research summary</summary><p>WAM-Flow generates candidate driving trajectories in parallel and refines them from coarse to fine using discrete flow matching.</p></details>
-</div>
-</article>
-<article id="diff">
-<button class="figure" aria-label="Enlarge WAM-Diff architecture"><img src="assets/Diff.jpg" alt="WAM-Diff architecture diagram"></button>
-<div>
-<div class="meta"><b>arXiv 2025</b>Vision-language-action</div>
-<h3><a href="https://arxiv.org/abs/2512.11872">WAM-Diff: A Masked Diffusion VLA Framework with MoE and Online Reinforcement Learning for Autonomous Driving</a></h3>
-<p>Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu, <strong>Shan Luan</strong>, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, Siyu Zhu</p>
-<div class="links"><a href="https://arxiv.org/pdf/2512.11872">PDF</a><a href="https://arxiv.org/abs/2512.11872">arXiv</a><a href="https://github.com/fudan-generative-vision/WAM-Diff">Code ↗</a></div>
-<details><summary>Research summary</summary><p>WAM-Diff combines masked diffusion, a mixture of experts and online reinforcement learning to predict driving actions from visual and language inputs.</p></details>
-</div>
-</article>
-</section>
-<section id="education"><h2>Education</h2>
-<div class="school"><img src="assets/fudan.svg" alt=""><div><strong>Fudan University</strong>M.S. in Computer Science and Technology<br>College of Computer Science and Artificial Intelligence</div><span class="date">2025 – 2028</span></div>
-<div class="school"><img src="assets/jilin.svg" alt=""><div><strong>Jilin University</strong>B.Eng. in Software Engineering<br>College of Software</div><span class="date">2021 – 2025</span></div>
-</section>
-</main>
-<footer><span>© 2026 Shan Luan · Shanghai, China</span><a href="#top">Back to top ↑</a></footer>
-<dialog aria-label="Image preview"><div class="bar"><a target="_blank" rel="noopener">Open full size ↗</a><button>Close ×</button></div><img alt=""></dialog>
-<script src="assets/site.js" defer></script>
-</body>
-</html>
