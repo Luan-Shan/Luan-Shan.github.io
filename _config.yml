@@ -6,4 +6,3 @@ future: true
 collections:
   - publications
   - news
-  - showcase
