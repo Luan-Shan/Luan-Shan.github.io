@@ -5,6 +5,7 @@ positions:
   - name: Master's Student
   - name: Fudan University
 email: "1423099710@qq.com"
+secondary_email: "luanshan13@gmail.com"
 github: Luan-Shan
 gscholar: "https://scholar.google.com/citations?user=z6cSvAsAAAAJ&hl=zh-CN&oi=ao"
 portrait_url: /assets/avatar.jpg
@@ -25,6 +26,7 @@ education:
 
 experience:
   - name: Shenzhen Yinwang Intelligent Technology Co., Ltd.
-    logo: /assets/briefcase.svg
+    logo: /assets/yinwang.png
+    logo_width: 40
     position: Intern
     date: Present
