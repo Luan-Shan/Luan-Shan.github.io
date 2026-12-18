@@ -22,3 +22,9 @@ education:
     logo: /assets/jilin.svg
     position: College of Software<br/>B.Eng. in Software Engineering
     date: 2021 - 2025
+
+experience:
+  - name: Shenzhen Yinwang Intelligent Technology Co., Ltd.
+    logo: /assets/briefcase.svg
+    position: Intern
+    date: Present
