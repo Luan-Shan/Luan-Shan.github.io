@@ -22,14 +22,14 @@
                 </div>
                 <div class="row">
                     <div class="col text-center h4">
-                        {{ site.data.profile.primary_name }}
+                        {% include bilingual.html en=site.data.profile.primary_name zh=site.data.profile.primary_name_zh %}
                     </div>
                 </div>
 
                 <div class="row small">
                     <div class="col text-center">
                         {% for position in site.data.profile.positions %}
-                        {{ position.name }}<br/>
+                        {% include bilingual.html en=position.name zh=position.name_zh %}<br/>
                         {% endfor %}
                     </div>
                 </div>

@@ -1,9 +1,12 @@
-primary_name: "Shan Luan 栾山"
+primary_name: "Shan Luan"
+primary_name_zh: 栾山
 secondary_name: ""
 navbar_name: "Shan Luan"
 positions:
   - name: Master's Student
+    name_zh: 硕士研究生
   - name: Fudan University
+    name_zh: 复旦大学
 email: "1423099710@qq.com"
 secondary_email: "luanshan13@gmail.com"
 github: Luan-Shan
@@ -14,12 +17,20 @@ short_bio: >-
   <p>I am a master's student in Computer Science and Technology at Fudan University, advised by <a href="https://sites.google.com/site/zhusiyucs/home">Prof. Siyu Zhu</a> in the Fudan Generative Vision Lab.</p>
   <p>My research interests include computer vision, autonomous driving and world models. I study how generative models can simulate traffic and plan vehicle trajectories using masked diffusion and flow matching.</p>
   <p>I am open to research collaborations. Feel free to <a href="mailto:1423099710@qq.com">get in touch</a>.</p>
+short_bio_zh: >-
+  <p>我是栾山，现就读于复旦大学计算与智能创新学院，在复旦大学生成式视觉实验室攻读计算机科学与技术硕士学位，导师是<a href="https://sites.google.com/site/zhusiyucs/home">朱思语研究员</a>。</p>
+  <p>我的研究方向是计算机视觉、自动驾驶和世界模型。我关注如何让生成模型模拟交通场景，以及如何用掩码扩散和流匹配方法规划车辆轨迹。</p>
+  <p>欢迎通过<a href="mailto:1423099710@qq.com">邮件</a>与我交流研究想法或探讨合作。</p>
 education:
   - name: Fudan University
+    name_zh: 复旦大学
+    position_zh: 计算与智能创新学院<br/>计算机科学与技术硕士
     logo: /assets/fudan.svg
     position: College of Computer Science and Artificial Intelligence<br/>M.S. in Computer Science and Technology
     date: 2025 - 2028
   - name: Jilin University
+    name_zh: 吉林大学
+    position_zh: 软件学院<br/>软件工程学士
     logo: /assets/jilin.svg
     position: College of Software<br/>B.Eng. in Software Engineering
     date: 2021 - 2025
@@ -28,5 +39,8 @@ experience:
   - name: Shenzhen Yinwang Intelligent Technology Co., Ltd.
     logo: /assets/yinwang.png
     logo_width: 32
+    name_zh: 深圳引望智能技术有限公司
+    position_zh: 实习生
+    date_zh: 至今
     position: Intern
     date: Present

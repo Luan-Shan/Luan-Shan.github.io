@@ -5,6 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
+    <script>
+        try {
+            if (localStorage.getItem('site-language') === 'zh-CN') document.documentElement.lang = 'zh-CN';
+        } catch (error) { /* Storage may be disabled. */ }
+    </script>
+    <style>
+        html[lang="en"] .in-zh, html[lang="zh-CN"] .in-en { display: none !important; }
+    </style>
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
@@ -23,6 +31,7 @@
     </main>
     {% include footer.html %}
 
+    <script src="{{ '/assets/js/language.js' | relative_url }}"></script>
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
